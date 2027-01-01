@@ -202,6 +202,54 @@ input:focus-visible {
   align-items: center;
   text-align: center;
   gap: 20px;
+  transition: opacity 900ms var(--ease-out), transform 900ms var(--ease-out);
+}
+
+.confession-wrap.is-fading-out {
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+}
+
+.epilogue-wrap {
+  width: min(560px, 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.epilogue-line {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.005em;
+  text-wrap: balance;
+
+  background: linear-gradient(
+    115deg,
+    #c084fc 0%,
+    #e9d5ff 28%,
+    #a855f7 52%,
+    #d8b4fe 76%,
+    #c084fc 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 22px rgba(192, 132, 252, 0.42));
+
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 1100ms var(--ease-out), transform 1100ms var(--ease-out);
+}
+
+.epilogue-wrap.is-revealed .epilogue-line {
+  opacity: 1;
+  transform: translateY(0);
+  animation: purple-shimmer 7s ease-in-out infinite;
 }
 
 .confession-line {
@@ -287,6 +335,10 @@ input:focus-visible {
   }
 
   .confession-question {
+    font-size: 20px;
+  }
+
+  .epilogue-line {
     font-size: 20px;
   }
 }

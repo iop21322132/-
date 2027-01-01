@@ -17,6 +17,8 @@
     btnSubmit: document.getElementById('btn-submit'),
     questionError: document.getElementById('question-error'),
     roseCanvas: document.getElementById('rose-canvas'),
+    confessionWrap: document.getElementById('confession-wrap'),
+    epilogueWrap: document.getElementById('epilogue-wrap'),
   };
 
   let roseAnim = null;
@@ -102,6 +104,18 @@
       screens.final.classList.add('is-active');
       window.setTimeout(() => {
         screens.final.classList.add('is-revealed');
+
+        // Last confession line finishes fading in at ~6.2s (5.1s delay + 1.1s transition);
+        // hold for 3 full seconds, then fade out and reveal the epilogue message.
+        window.setTimeout(() => {
+          els.confessionWrap.classList.add('is-fading-out');
+          window.setTimeout(() => {
+            els.confessionWrap.hidden = true;
+            els.epilogueWrap.hidden = false;
+            void els.epilogueWrap.offsetWidth;
+            els.epilogueWrap.classList.add('is-revealed');
+          }, 1100);
+        }, 9200);
       }, 80);
     }, 220);
   }
